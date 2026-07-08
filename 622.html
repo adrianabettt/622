@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Os Equipamentos de Rede </title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --deep:#3E1F82;
+  --purple:#7C3AED;
+  --purple-2:#A78BFA;
+  --lav:#F3EFFE;
+  --lav-2:#EDE7FB;
+  --white:#FFFFFF;
+  --coral:#F0355C;
+  --coral-l:#FFE3EA;
+  --teal:#0FA36B;
+  --teal-l:#E1F7ED;
+  --amber:#F59E0B;
+  --amber-l:#FFF2DA;
+  --ink:#241A3B;
+  --ink-soft:#5B4E78;
+  --line:#E1D8F7;
+  --radius:18px;
+  --shadow:0 10px 30px -12px rgba(76,29,149,0.28);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:'Nunito',sans-serif;
+  background:
+    radial-gradient(1100px 500px at 8% -10%, #EFE7FF 0%, transparent 60%),
+    radial-gradient(900px 500px at 110% 10%, #FDE7EE 0%, transparent 55%),
+    var(--lav);
+  color:var(--ink);
+  min-height:100vh;
+  padding:0 0 60px;
+}
+.wrap{max-width:920px;margin:0 auto;padding:28px 20px 0;}
+
+/* ===== HEADER ===== */
+header.top{
+  background:linear-gradient(120deg,var(--deep),var(--purple) 65%,#9D6CF2);
+  border-radius:26px;
+  padding:34px 32px 30px;
+  color:#fff;
+  box-shadow:var(--shadow);
+  position:relative;
+  overflow:hidden;
+}
+header.top::after{
+  content:"";
+  position:absolute; inset:0;
+  background-image:radial-gradient(circle,rgba(255,255,255,.14) 1.5px,transparent 1.5px);
+  background-size:22px 22px;
+  opacity:.5;
+  pointer-events:none;
+}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:'Baloo 2',sans-serif;font-weight:700;
+  background:rgba(255,255,255,.16);
+  border:1px solid rgba(255,255,255,.35);
+  padding:6px 14px;border-radius:999px;font-size:13px;letter-spacing:.04em;
+}
+h1{
+  font-family:'Baloo 2',sans-serif;
+  font-size:clamp(26px,4.4vw,38px);
+  margin:14px 0 6px;
+  line-height:1.08;
+}
+.code-tag{font-size:12px;opacity:.75;font-weight:700;letter-spacing:.03em;}
+.objective{
+  margin-top:14px;background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.25);
+  border-radius:14px;padding:14px 18px;font-size:15px;line-height:1.5;
+}
+.objective b{font-family:'Baloo 2',sans-serif;}
+
+/* ===== PROGRESS PATH (signature element) ===== */
+.pathwrap{max-width:920px;margin:22px auto 0;padding:0 20px;}
+.path{
+  display:flex;align-items:center;justify-content:space-between;
+  background:var(--white);border:1px solid var(--line);
+  border-radius:999px;padding:10px 22px;box-shadow:0 6px 18px -10px rgba(76,29,149,.25);
+  position:relative;
+}
+.path::before{
+  content:"";position:absolute;left:56px;right:56px;top:50%;height:3px;
+  background:repeating-linear-gradient(90deg,var(--line) 0 8px, transparent 8px 14px);
+  transform:translateY(-50%);z-index:0;
+}
+.node{
+  position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:6px;
+  font-family:'Baloo 2',sans-serif;font-size:12px;color:var(--ink-soft);
+}
+.node .dot{
+  width:34px;height:34px;border-radius:10px;background:var(--lav-2);
+  border:2px solid var(--line);display:flex;align-items:center;justify-content:center;
+  font-size:16px;transition:all .35s ease;
+}
+.node.active .dot{background:var(--purple);border-color:var(--purple);color:#fff;transform:scale(1.08);}
+.node.done .dot{background:var(--teal);border-color:var(--teal);color:#fff;}
+.node.done .dot::after{content:"✓";}
+.node.done .dot span{display:none;}
+
+/* ===== SECTIONS ===== */
+section.block{
+  background:var(--white);border:1px solid var(--line);
+  border-radius:var(--radius);padding:26px 28px;margin-top:22px;
+  box-shadow:var(--shadow);
+}
+.block h2{
+  font-family:'Baloo 2',sans-serif;font-size:21px;margin:0 0 4px;
+  display:flex;align-items:center;gap:10px;color:var(--deep);
+}
+.block h2 .ic{
+  width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+  background:var(--lav-2);font-size:17px;flex-shrink:0;
+}
+.block .sub{color:var(--ink-soft);font-size:14.5px;margin:0 0 18px;line-height:1.5;}
+section.block.obs .block-tag, section.block.quiz .block-tag{}
+.badge{
+  display:inline-block;font-family:'Baloo 2',sans-serif;font-size:11px;font-weight:700;
+  padding:3px 10px;border-radius:999px;letter-spacing:.03em;margin-left:auto;
+}
+.badge.obs{background:var(--amber-l);color:#92600A;}
+.badge.quiz{background:var(--lav-2);color:var(--deep);}
+
+/* ===== SIMULATOR AREA (custom per lesson, shared chrome) ===== */
+.simbox{
+  background:var(--lav);border:1.5px dashed var(--purple-2);
+  border-radius:16px;padding:22px;position:relative;overflow:hidden;
+}
+.simbtn{
+  font-family:'Baloo 2',sans-serif;font-weight:700;font-size:14px;
+  background:var(--purple);color:#fff;border:none;border-radius:12px;
+  padding:11px 20px;cursor:pointer;transition:transform .15s ease, box-shadow .15s ease;
+  box-shadow:0 6px 14px -6px rgba(124,58,237,.55);
+}
+.simbtn:hover{transform:translateY(-2px);}
+.simbtn:active{transform:translateY(0);}
+.simbtn.ghost{background:#fff;color:var(--purple);border:1.5px solid var(--purple-2);box-shadow:none;}
+.simbtn:disabled{opacity:.45;cursor:not-allowed;transform:none;}
+.simrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px;}
+
+/* ===== QUESTION CARDS ===== */
+.qcard{
+  border:1.5px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:16px;
+  background:#FBFAFF;
+}
+.qcard.obscard{background:var(--amber-l);border-color:#F3D8A2;}
+.qhead{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.qnum{
+  font-family:'Baloo 2',sans-serif;font-weight:800;color:#fff;background:var(--purple);
+  width:26px;height:26px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;
+}
+.obscard .qnum{background:var(--amber);}
+.qtext{font-weight:700;font-size:15.5px;color:var(--ink);}
+.opt-list{display:flex;flex-direction:column;gap:8px;}
+.opt{
+  text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:11px;
+  padding:11px 14px;font-family:'Nunito',sans-serif;font-size:14.5px;font-weight:600;
+  cursor:pointer;transition:all .15s ease;color:var(--ink);
+}
+.opt:hover{border-color:var(--purple-2);background:var(--lav-2);}
+.opt.selected{border-color:var(--purple);background:#EFE6FF;}
+.opt.correct{border-color:var(--teal);background:var(--teal-l);}
+.opt.wrong{border-color:var(--coral);background:var(--coral-l);}
+.opt:disabled{cursor:default;}
+.tfrow{display:flex;gap:10px;}
+.tfrow .opt{flex:1;text-align:center;}
+.fillrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
+.fillrow input{
+  flex:1;min-width:180px;padding:11px 14px;border:1.5px solid var(--line);border-radius:11px;
+  font-family:'Nunito',sans-serif;font-size:14.5px;font-weight:600;
+}
+.fillrow input:focus{outline:none;border-color:var(--purple);}
+.matchgrid{display:flex;flex-direction:column;gap:10px;}
+.matchrow{display:flex;align-items:center;gap:12px;}
+.matchrow .term{
+  flex:0 0 220px;background:var(--lav-2);border-radius:10px;padding:9px 12px;font-weight:700;font-size:13.5px;
+}
+.matchrow select{
+  flex:1;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;font-family:'Nunito',sans-serif;
+  font-size:13.8px;font-weight:600;background:#fff;
+}
+.orderlist{display:flex;flex-direction:column;gap:8px;}
+.orderitem{
+  display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid var(--line);
+  border-radius:11px;padding:11px 14px;cursor:grab;font-weight:700;font-size:14px;
+  transition:border-color .15s ease, background .15s ease;
+}
+.orderitem.dragging{opacity:.4;}
+.orderitem .grip{color:var(--ink-soft);font-size:16px;}
+.orderitem .pos{
+  width:24px;height:24px;border-radius:7px;background:var(--lav-2);color:var(--deep);
+  display:flex;align-items:center;justify-content:center;font-size:12px;font-family:'Baloo 2',sans-serif;
+}
+.feedback{
+  margin-top:10px;font-size:13.5px;font-weight:700;border-radius:10px;padding:9px 13px;display:none;
+}
+.feedback.ok{display:block;background:var(--teal-l);color:#0B7A4F;}
+.feedback.bad{display:block;background:var(--coral-l);color:#B7264A;}
+
+/* ===== CHECK BUTTON / RESULT ===== */
+.checkbar{display:flex;justify-content:flex-end;margin-top:6px;}
+.checkbtn{
+  font-family:'Baloo 2',sans-serif;font-weight:700;font-size:15px;color:#fff;
+  background:linear-gradient(120deg,var(--purple),#9D6CF2);border:none;border-radius:13px;
+  padding:14px 28px;cursor:pointer;box-shadow:0 10px 20px -8px rgba(124,58,237,.55);
+}
+.checkbtn:disabled{opacity:.5;cursor:not-allowed;}
+
+.result{
+  text-align:center;padding:12px 10px 4px;
+}
+.result .packet{
+  width:96px;height:96px;margin:0 auto 14px;border-radius:22px;
+  background:linear-gradient(135deg,var(--purple),#9D6CF2);display:flex;align-items:center;justify-content:center;
+  font-size:42px;color:#fff;box-shadow:0 14px 26px -10px rgba(124,58,237,.6);
+}
+.score-num{font-family:'Baloo 2',sans-serif;font-size:52px;color:var(--deep);}
+.score-num span{font-size:22px;color:var(--ink-soft);}
+.result .msg{font-size:15.5px;color:var(--ink-soft);margin:6px 0 18px;}
+.result .actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+
+footer.foot{
+  max-width:920px;margin:34px auto 0;padding:0 20px;text-align:center;
+  color:var(--ink-soft);font-size:13px;font-weight:700;
+}
+footer.foot .line{width:60px;height:3px;background:var(--purple-2);border-radius:3px;margin:0 auto 10px;}
+
+@media (max-width:560px){
+  .matchrow{flex-direction:column;align-items:stretch;}
+  .matchrow .term{flex:none;}
+  section.block{padding:20px;}
+}
+@media (prefers-reduced-motion: reduce){
+  *{transition:none !important; animation:none !important;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>Os Equipamentos de Rede</h1>
+   </header>
+</div>
+
+<div class="pathwrap">
+  <div class="path" id="pathbar">
+    <div class="node active" data-n="sim"><div class="dot"><span>🧪</span></div>Simulador</div>
+    <div class="node" data-n="obs"><div class="dot"><span>🔍</span></div>Observação</div>
+    <div class="node" data-n="quiz"><div class="dot"><span>📝</span></div>Quiz</div>
+    <div class="node" data-n="res"><div class="dot"><span>🏁</span></div>Resultado</div>
+  </div>
+</div>
+
+<div class="wrap">
+
+ <section class="block" id="sim">
+    <h2><span class="ic">🧪</span>Simulador — Explorador de Equipamentos</h2>
+    <p class="sub">Clique em cada equipamento para descobrir a função dele na rede. Descubra os três antes de seguir para o quiz.</p>
+    <div class="simbox">
+      
+<div style="display:flex;gap:16px;flex-wrap:wrap;justify-content:center;">
+  <div class="s_eq" data-key="modem" style="cursor:pointer;background:#fff;border:2px solid var(--purple-2);border-radius:14px;padding:16px;text-align:center;width:150px;transition:all .2s ease;">
+    <div style="height:64px;display:flex;align-items:center;justify-content:center;">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfZj65gPzlPSYXJ4cPtp8rL7NC_YJgu8z3zmIYcUveQArxndGy70plaA9j&s=10" alt="Foto de um modem" style="max-width:100%;max-height:64px;object-fit:contain;border-radius:6px;" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+      <div style="display:none;font-size:32px;">📡</div>
+    </div>
+    <div style="font-family:'Baloo 2',sans-serif;font-weight:700;margin-top:6px;font-size:14px;">Modem</div>
+  </div>
+  <div class="s_eq" data-key="roteador" style="cursor:pointer;background:#fff;border:2px solid var(--purple-2);border-radius:14px;padding:16px;text-align:center;width:150px;transition:all .2s ease;">
+    <div style="height:64px;display:flex;align-items:center;justify-content:center;">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Netgear-Nighthawk-AC1900-WiFi-Router.jpg?width=260" alt="Foto de um roteador Wi-Fi" style="max-width:100%;max-height:64px;object-fit:contain;border-radius:6px;" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+      <div style="display:none;font-size:32px;">🧭</div>
+    </div>
+    <div style="font-family:'Baloo 2',sans-serif;font-weight:700;margin-top:6px;font-size:14px;">Roteador</div>
+  </div>
+  <div class="s_eq" data-key="servidor" style="cursor:pointer;background:#fff;border:2px solid var(--purple-2);border-radius:14px;padding:16px;text-align:center;width:150px;transition:all .2s ease;">
+    <div style="height:64px;display:flex;align-items:center;justify-content:center;">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSzO2RABOe7ECSRmttC9FtBu1ltArp3bgLiv2mObzCaHA&s=10" alt="Foto de um rack de servidores" style="max-width:100%;max-height:64px;object-fit:contain;border-radius:6px;" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+      <div style="display:none;font-size:32px;">🖥️</div>
+    </div>
+    <div style="font-family:'Baloo 2',sans-serif;font-weight:700;margin-top:6px;font-size:14px;">Servidor</div>
+  </div>
+</div>
+<div id="s_info" style="margin-top:16px;background:var(--lav-2);border-radius:12px;padding:14px 16px;font-size:13.5px;font-weight:600;min-height:44px;">Clique em um equipamento para descobrir a sua função.</div>
+<div id="s_progress" style="margin-top:10px;font-weight:800;font-family:'Baloo 2',sans-serif;color:var(--deep);font-size:13px;">Descobertos: 0/3</div>
+<div style="margin-top:10px;font-size:11px;color:var(--ink-soft);">Fotos: Wikimedia Commons (licença Creative Commons).</div>
+
+    </div>
+  </section>
+
+  <section class="block obs" id="obsblock">
+    <h2><span class="ic">🔍</span>Desafio de Observação<span class="badge obs">vale ponto</span></h2>
+    <p class="sub">Use as pistas sobre a função de cada equipamento para identificar o equipamento correto.</p>
+    <div id="obsHost"></div>
+  </section>
+
+  <section class="block quiz" id="quizblock">
+    <h2><span class="ic">📝</span>Quiz<span class="badge quiz">vale ponto</span></h2>
+    <p class="sub">Responda às questões abaixo. As opções mudam de ordem a cada tentativa.</p>
+    <div id="quizHost"></div>
+    <div class="checkbar"><button class="checkbtn" id="checkBtn">Corrigir atividade ✅</button></div>
+  </section>
+
+  <section class="block" id="resblock" style="display:none;">
+    <div class="result">
+      <div class="packet">📬</div>
+      <div class="score-num"><span id="scoreVal">0</span><span>/10</span></div>
+      <div class="msg" id="scoreMsg">Pacotes remontados!</div>
+      <div class="actions">
+        <button class="simbtn" id="reviewBtn">Ver correções</button>
+        <button class="simbtn ghost" id="replayBtn">Jogar novamente 🔁</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer class="foot">
+  <div class="line"></div>
+  Profª Adriana Bett Terebinto&nbsp; | &nbsp;Atividade Pedagógica
+</footer>
+
+<script>
+/* ============ SHARED ENGINE ============ */
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+function norm(s){
+  return (s||'').toString().trim().toLowerCase()
+    .normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+}
+
+const OBS_BANK = [{"type": "mc", "prompt": "Qual equipamento funciona como um 'guarda de trânsito' digital, escolhendo o melhor caminho para os pacotes?", "options": ["Modem", "Roteador", "Servidor"], "correctIndex": 1, "explain": "O roteador funciona como um guarda de trânsito, decidindo o melhor caminho para os pacotes."}];
+const QUIZ_BANK = [{"type": "match", "prompt": "Associe cada equipamento à sua função.", "pairs": [["Modem", "Conecta a rede local à internet da operadora"], ["Roteador", "Lê o endereço de destino e escolhe o melhor caminho"], ["Servidor", "Computador de alta capacidade que guarda e fornece dados"]]}, {"type": "mc", "prompt": "Qual equipamento é um computador de alta capacidade que guarda e fornece os dados de sites e aplicativos?", "options": ["Modem", "Roteador", "Servidor"], "correctIndex": 2, "explain": "O servidor guarda e fornece os dados de sites e aplicativos que acessamos."}, {"type": "tf", "prompt": "O modem é o computador que guarda os dados dos sites que acessamos.", "correct": false, "explain": "Essa é a função do servidor; o modem conecta a rede local à internet."}, {"type": "tf", "prompt": "Os pacotes de dados precisam passar pelos três equipamentos principais: modem, roteador e servidor.", "correct": true}, {"type": "fill", "prompt": "O aparelho responsável por conectar a rede local à internet da empresa fornecedora chama-se ______.", "answers": ["modem"]}, {"type": "mc", "prompt": "Para que serve o roteador?", "options": ["Ler o endereço de destino dos pacotes e escolher o melhor caminho", "Guardar fotos e vídeos dos sites", "Transformar sinais de fibra óptica em internet residencial"], "correctIndex": 0, "explain": "O roteador lê o endereço de destino dos pacotes e escolhe o melhor caminho."}];
+
+let state = { items: [], answers: {} , checked:false};
+
+function buildItem(item, index, container, isObs){
+  const card = document.createElement('div');
+  card.className = 'qcard' + (isObs? ' obscard':'');
+  card.dataset.idx = index;
+  const head = document.createElement('div');
+  head.className='qhead';
+  head.innerHTML = `<div class="qnum">${index+1}</div><div class="qtext">${item.prompt}</div>`;
+  card.appendChild(head);
+  const body = document.createElement('div');
+  card.appendChild(body);
+  const fb = document.createElement('div');
+  fb.className='feedback';
+  card.appendChild(fb);
+
+  if(item.type==='mc'){
+    item._correctText = item.options[item.correctIndex];
+    const optsShuffled = shuffle(item.options.map((o,i)=>({text:o,correct:i===item.correctIndex})));
+    const list = document.createElement('div');
+    list.className='opt-list';
+    optsShuffled.forEach(o=>{
+      const b = document.createElement('button');
+      b.className='opt'; b.type='button'; b.textContent=o.text;
+      b.onclick=()=>{
+        if(state.checked) return;
+        [...list.children].forEach(c=>c.classList.remove('selected'));
+        b.classList.add('selected');
+        state.answers[index] = o.correct;
+      };
+      list.appendChild(b);
+    });
+    body.appendChild(list);
+    item._render = {kind:'mc', list};
+  }
+  else if(item.type==='tf'){
+    item._correctText = item.correct ? 'Verdadeiro' : 'Falso';
+    const row = document.createElement('div'); row.className='tfrow';
+    [['Verdadeiro',true],['Falso',false]].forEach(([label,val])=>{
+      const b=document.createElement('button');
+      b.className='opt'; b.type='button'; b.textContent=label;
+      b.onclick=()=>{
+        if(state.checked) return;
+        [...row.children].forEach(c=>c.classList.remove('selected'));
+        b.classList.add('selected');
+        state.answers[index] = (val===item.correct);
+      };
+      row.appendChild(b);
+    });
+    body.appendChild(row);
+    item._render = {kind:'tf', row};
+  }
+  else if(item.type==='fill'){
+    const row=document.createElement('div'); row.className='fillrow';
+    const input=document.createElement('input');
+    input.placeholder='Digite sua resposta...';
+    input.oninput=()=>{ state.answers[index] = item.answers.some(a=>norm(a)===norm(input.value)); };
+    row.appendChild(input);
+    body.appendChild(row);
+    item._render = {kind:'fill', input};
+  }
+  else if(item.type==='match'){
+    const grid=document.createElement('div'); grid.className='matchgrid';
+    const rightOptions = item.pairs.map(p=>p[1]);
+    const leftShuffled = shuffle(item.pairs.map((p,i)=>({term:p[0], correct:p[1], origIndex:i})));
+    const selMap = {};
+    leftShuffled.forEach(row=>{
+      const r=document.createElement('div'); r.className='matchrow';
+      const term=document.createElement('div'); term.className='term'; term.textContent=row.term;
+      const sel=document.createElement('select');
+      const blank=document.createElement('option'); blank.value=''; blank.textContent='Selecione a definição...';
+      sel.appendChild(blank);
+      shuffle(rightOptions).forEach(opt=>{
+        const o=document.createElement('option'); o.value=opt; o.textContent=opt; sel.appendChild(o);
+      });
+      sel.onchange=()=>{
+        selMap[row.term] = sel.value;
+        const allFilled = leftShuffled.every(rr=>selMap[rr.term]);
+        const allCorrect = leftShuffled.every(rr=>selMap[rr.term]===rr.correct);
+        state.answers[index] = allFilled && allCorrect;
+      };
+      r.appendChild(term); r.appendChild(sel); grid.appendChild(r);
+    });
+    body.appendChild(grid);
+    item._render = {kind:'match'};
+  }
+  else if(item.type==='order'){
+    const list=document.createElement('div'); list.className='orderlist';
+    let order = shuffle(item.items.map((t,i)=>({text:t, correctPos:i})));
+    function render(){
+      list.innerHTML='';
+      order.forEach((o,pos)=>{
+        const el=document.createElement('div');
+        el.className='orderitem'; el.draggable=true; el.dataset.pos=pos;
+        el.innerHTML = `<span class="grip">⠿</span><span class="pos">${pos+1}</span>${o.text}`;
+        el.addEventListener('dragstart',e=>{ el.classList.add('dragging'); e.dataTransfer.setData('text/plain',pos); });
+        el.addEventListener('dragend',()=>el.classList.remove('dragging'));
+        el.addEventListener('dragover',e=>e.preventDefault());
+        el.addEventListener('drop',e=>{
+          e.preventDefault();
+          const from = +e.dataTransfer.getData('text/plain');
+          const to = +el.dataset.pos;
+          const moved = order.splice(from,1)[0];
+          order.splice(to,0,moved);
+          render();
+          checkOrder();
+        });
+        list.appendChild(el);
+      });
+    }
+    function checkOrder(){
+      const correct = order.every((o,pos)=>o.correctPos===pos);
+      state.answers[index] = correct;
+    }
+    render();
+    checkOrder();
+    body.appendChild(list);
+    const hint=document.createElement('div');
+    hint.style.cssText='font-size:12.5px;color:var(--ink-soft);margin-top:8px;font-weight:700;';
+    hint.textContent='Arraste os itens (⠿) para reordenar.';
+    body.appendChild(hint);
+    item._render = {kind:'order'};
+  }
+
+  container.appendChild(card);
+  return card;
+}
+
+function renderAll(){
+  const obsHost = document.getElementById('obsHost');
+  const quizHost = document.getElementById('quizHost');
+  obsHost.innerHTML=''; quizHost.innerHTML='';
+  state = {items:[], answers:{}, checked:false};
+
+  const obsItems = shuffle(OBS_BANK);
+  const quizItems = shuffle(QUIZ_BANK);
+  const all = [...obsItems.map(x=>({...x,_obs:true})), ...quizItems.map(x=>({...x,_obs:false}))];
+  state.items = all;
+
+  let qIndexObs = 0, qIndexQuiz = 0;
+  all.forEach((item,i)=>{
+    if(item._obs){
+      buildItem(item, i, obsHost, true);
+    } else {
+      buildItem(item, i, quizHost, false);
+    }
+  });
+
+  document.getElementById('checkBtn').disabled=false;
+  document.getElementById('resblock').style.display='none';
+  document.querySelectorAll('.qcard').forEach(c=>c.querySelectorAll('.opt').forEach(o=>o.disabled=false));
+  setStage('sim');
+}
+
+function setStage(name){
+  document.querySelectorAll('#pathbar .node').forEach(n=>{
+    n.classList.remove('active');
+  });
+  const order=['sim','obs','quiz','res'];
+  const idx = order.indexOf(name);
+  order.forEach((n,i)=>{
+    const el = document.querySelector(`#pathbar .node[data-n="${n}"]`);
+    el.classList.remove('active','done');
+    if(i<idx) el.classList.add('done');
+    if(i===idx) el.classList.add('active');
+  });
+}
+
+document.getElementById('checkBtn').addEventListener('click', ()=>{
+  state.checked = true;
+  let correct = 0;
+  const cards = document.querySelectorAll('.qcard');
+  cards.forEach(card=>{
+    const idx = +card.dataset.idx;
+    const item = state.items[idx];
+    const isRight = !!state.answers[idx];
+    if(isRight) correct++;
+    const fb = card.querySelector('.feedback');
+
+    if(item.type==='mc' || item.type==='tf'){
+      const opts = card.querySelectorAll('.opt');
+      opts.forEach(o=>o.disabled=true);
+      const selected = card.querySelector('.opt.selected');
+      if(item.type==='mc'){
+        opts.forEach((o,i)=>{
+          // recompute correctness by comparing text to correct option text
+        });
+      }
+    }
+    if(fb){
+      fb.classList.remove('ok','bad');
+      if(isRight){ fb.classList.add('ok'); fb.textContent = '✅ Correto!'; }
+      else {
+        fb.classList.add('bad');
+        let msg = item.explain ? ('❌ Não foi dessa vez. ' + item.explain) : '❌ Resposta incorreta.';
+        if(item.type==='fill'){ msg += ' Resposta correta: "' + item.answers[0] + '".'; }
+        if(item.type==='match'){ msg += ' Confira as associações corretas destacadas acima.'; }
+        if(item.type==='order'){ msg += ' Ordem correta: ' + item.items.join(' → ') + '.'; }
+        fb.textContent = msg;
+      }
+    }
+    if(item.type==='fill'){
+      const input = card.querySelector('input');
+      if(input){ input.disabled=true; input.style.borderColor = isRight? 'var(--teal)':'var(--coral)'; }
+    }
+    if(item.type==='match'){
+      card.querySelectorAll('select').forEach(sel=>{
+        sel.disabled=true;
+        const termText = sel.closest('.matchrow').querySelector('.term').textContent;
+        const pair = item.pairs.find(p=>p[0]===termText);
+        sel.style.borderColor = (pair && sel.value===pair[1]) ? 'var(--teal)' : 'var(--coral)';
+      });
+    }
+    if(item.type==='order'){
+      card.querySelectorAll('.orderitem').forEach(el=>{ el.draggable=false; el.style.cursor='default'; });
+      const orderCard = card.querySelector('.orderlist');
+      if(orderCard) orderCard.style.borderColor = isRight ? 'var(--teal)' : 'var(--coral)';
+    }
+    // highlight mc/tf correct + wrong option
+    if(item.type==='mc' || item.type==='tf'){
+      card.querySelectorAll('.opt').forEach(o=>{
+        if(o.textContent===item._correctText) o.classList.add('correct');
+        if(o.classList.contains('selected') && !isRight) o.classList.add('wrong');
+      });
+    }
+  });
+
+  const total = state.items.length;
+  const score = Math.round((correct/total)*100)/10;
+  document.getElementById('scoreVal').textContent = score.toFixed(1);
+  const msg = document.getElementById('scoreMsg');
+  if(score>=9) msg.textContent='Excelente! Pacotes remontados com perfeição! 🎉';
+  else if(score>=7) msg.textContent='Muito bem! Quase todos os pacotes chegaram certinhos.';
+  else if(score>=5) msg.textContent='Bom começo! Reveja o conteúdo e tente de novo.';
+  else msg.textContent='Vale a pena revisar a aula e tentar novamente!';
+
+  document.getElementById('resblock').style.display='block';
+  document.getElementById('checkBtn').disabled=true;
+  setStage('res');
+  document.getElementById('resblock').scrollIntoView({behavior:'smooth', block:'start'});
+});
+
+document.getElementById('replayBtn').addEventListener('click', renderAll);
+document.getElementById('reviewBtn').addEventListener('click', ()=>{
+  document.getElementById('quizblock').scrollIntoView({behavior:'smooth', block:'start'});
+});
+
+document.getElementById('obsblock').addEventListener('mouseenter', ()=>setStage('obs'), true);
+document.getElementById('quizblock').addEventListener('mouseenter', ()=>setStage('quiz'), true);
+
+renderAll();
+
+/* ============ LESSON-SPECIFIC SIMULATOR JS ============ */
+
+(function(){
+  const info = {
+    modem: 'Modem: é o aparelho responsável por conectar a rede local com a rede da empresa que fornece internet.',
+    roteador: 'Roteador: Sua função é ler o endereço de destino dos pacotes e escolher o melhor e mais rápido caminho para eles viajarem pela rede.',
+    servidor: 'Servidor: é um computador de alta capacidade. Ele serve para guardar e fornecer os dados de sites e aplicativos que acessamos diariamente.'
+  };
+  const discovered = new Set();
+  document.querySelectorAll('.s_eq').forEach(el=>{
+    el.addEventListener('click', ()=>{
+      const key = el.dataset.key;
+      document.getElementById('s_info').textContent = info[key];
+      if(!discovered.has(key)){
+        discovered.add(key);
+        el.style.borderColor='var(--teal)';
+        el.style.background='var(--teal-l)';
+      }
+      document.getElementById('s_progress').textContent = 'Descobertos: '+discovered.size+'/3';
+      if(discovered.size===3){
+        document.getElementById('s_info').textContent += '  ✅ Você descobriu os três equipamentos!';
+      }
+    });
+  });
+})();
+
+</script>
+</body>
+</html>
